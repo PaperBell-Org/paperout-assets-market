@@ -6,7 +6,7 @@
     1. 中英文间距：汉字 ↔ 字母数字 之间插空格（含跨行内元素边界）
     2. 半角 → 全角：中文语境（至少一侧汉字），半角标点转全角
     3. 全角 → 半角：英文语境（两侧都不是汉字），全角标点转回半角；
-       含汉字的段落里还要求至少一侧是西文字符（"）。"、链接后的"。"保持全角）
+       含汉字的段落里还要求至少一侧是西文字符，并保留行内词段末尾的中文句号
     4. 全角标点两侧多余空格清除（Inlines 级 + Str 级）
     5. 英文半角标点后补空格（Hello,world → Hello, world）——只在含汉字的段落里
     6. 小数点/千分位/时刻保护（3.14、1,000、10:30 不误转、不补空格）
@@ -156,6 +156,9 @@ local function process_str(s, han_context)
       if han_context then
         local function latin(c) return c and not is_han(c) and not is_cjk_punct(c) end
         latin_side = latin(prev) or latin(nxt)
+        -- nbsp-fix 会把交叉引用后的“图 2。”拆成“图”、空格和“2。”。
+        -- 数字在西文区间，但作者写在该词段末尾的中文句号应保留。
+        if cp == 0x3002 and not nxt then latin_side = false end
       end
       if not p_han and not n_han and not p_tok and not n_tok and latin_side then
         -- 全角标点前多余空格回退
