@@ -4,6 +4,12 @@ Notable changes to the published assets and tooling. Versions are the release ta
 
 ## Unreleased
 
+**Preserve Chinese full stops after figure and table references.** In paragraphs
+containing Han characters, keep an explicit `。` at the end of a Pandoc text
+token, including `2。` after NBSP normalization and `AI。` after a Latin acronym.
+English-only paragraphs and ASCII periods keep their previous behavior.
+`filters/cjk_format.lua` → 1.0.3.
+
 **Response letters read pandoc's standard `author:`.** Closes #26. Both letter filters only
 read `authors:`, so a note whose frontmatter used `author:` exported a letterhead with no
 author line and no warning, on the Word route and the PDF route alike. The manuscript route

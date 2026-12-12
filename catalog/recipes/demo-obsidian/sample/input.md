@@ -21,5 +21,7 @@ Ordinary paragraph text follows, with **bold** and *italic* emphasis.
 
 本研究用 Python 和 R 处理灌溉数据,结果见 Nature Water（doi:10.1038/s44221-023-00001-x）。通讯作者邮箱ada@example.org，补充数据放在 example.org/data 和 config.yaml 里；关键参数为 3.14 与 1,000,误差约 0.5%。英文术语 water use,irrigation quota 在中文段落中保留，句中的全角标点 Hello，world 会转成半角，链接 [说明](https://example.org)。
 
+插图前见图&nbsp;1。 插图后见图&nbsp;2。 文末的缩写是 AI。
+
 An all-English paragraph is left alone: write to ada@example.org, see example.org/data
 or doi:10.1038/x,and keep Hello,world exactly as typed.
